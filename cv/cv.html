@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- CV source. Print to src/assets/EmmsCV.pdf with:
+     msedge --headless --no-pdf-header-footer --print-to-pdf=src/assets/EmmsCV.pdf cv/cv.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emmanuel Manalo — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@900&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink: #0a0d0b; --muted: #55635a; --line: #d8e2db; --accent: #16884a; --band: #0a0d0b; --green: #3ddc84; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; }
+body { font: 400 9.2pt/1.4 'Red Hat Text', system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { height: 297mm; display: grid; grid-template-columns: 64mm 1fr; overflow: hidden; }
+aside { background: var(--band); color: #e8efe9; padding: 14mm 8mm 12mm 10mm; }
+aside img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border-radius: 4mm; display: block; }
+aside h2 { color: var(--green); margin-top: 8mm; }
+aside p, aside li { color: #c9d6cd; font-size: 8.8pt; }
+aside p b { display: block; color: #8b9d92; font-weight: 500; font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2.6mm; }
+aside ul { list-style: none; }
+aside li { padding: 0.5mm 0; }
+aside a { color: inherit; text-decoration: none; }
+main { padding: 12mm 12mm 10mm 11mm; }
+h1 { font: 900 30pt/0.9 'Red Hat Display', sans-serif; letter-spacing: -0.035em; text-transform: uppercase; }
+h1 span { display: block; color: var(--accent); }
+.role { font-size: 11pt; font-weight: 500; margin-top: 3mm; }
+.summary { margin-top: 3mm; color: var(--muted); max-width: 118mm; }
+h2 { font: 900 11pt/1 'Red Hat Display', sans-serif; letter-spacing: -0.01em; text-transform: uppercase; margin: 5mm 0 2.2mm; }
+main h2 { padding-bottom: 1.6mm; border-bottom: 0.3mm solid var(--line); }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.job-head b { font-weight: 500; font-size: 10pt; }
+.job-head span { color: var(--muted); font-size: 8.6pt; white-space: nowrap; }
+.org { color: var(--muted); font-size: 8.8pt; }
+.proj { margin-top: 2mm; padding-left: 3mm; border-left: 0.6mm solid var(--accent); }
+.proj b { font-weight: 500; }
+.proj em { font-style: normal; color: var(--accent); font-size: 8.2pt; }
+.proj p { color: #2a332d; }
+.job + .job { margin-top: 4mm; }
+.skills { display: grid; grid-template-columns: 22mm 1fr; gap: 1mm 3mm; }
+.skills dt { color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
+.two p + p { margin-top: 1.6mm; }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <img src="../src/assets/emms-photo.jpg" alt="Emmanuel Manalo">
+    <h2>Contact</h2>
+    <p><b>Location</b>San Pablo City, Laguna, Philippines</p>
+    <p><b>Phone</b>+63 976 155 2798</p>
+    <p><b>Email</b><a href="mailto:emmanuelmanalo707@gmail.com">emmanuelmanalo707@gmail.com</a></p>
+    <p><b>Portfolio</b><a href="https://emms.onrender.com">emms.onrender.com</a></p>
+    <p><b>GitHub</b><a href="https://github.com/EmmanuelManalo">github.com/EmmanuelManalo</a></p>
+    <p><b>LinkedIn</b><a href="https://www.linkedin.com/in/emmszhii/">linkedin.com/in/emmszhii</a></p>
+    <h2>At a glance</h2>
+    <ul>
+      <li>3,300+ commits on client work</li>
+      <li>10+ business systems shipped</li>
+      <li>Writing code since 2018</li>
+    </ul>
+    <h2>Languages</h2>
+    <ul><li>English</li><li>Filipino</li></ul>
+  </aside>
+
+  <main>
+    <h1>Emmanuel <span>Manalo</span></h1>
+    <p class="role">Fullstack Developer · Laravel, Inertia, React, TypeScript</p>
+    <p class="summary">I turn paper forms and spreadsheets into systems people use every day. I build the HR, payroll, school, ticketing and inventory systems that offices, schools and organisations run their day on, from the database to the screen.</p>
+
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="job-head"><b>Developer</b><span>2023 – present</span></div>
+      <p class="org">Frontline Business Solutions, Inc. · Laguna, Philippines</p>
+      <div class="proj"><b>HR &amp; Payroll Platform</b> <em>Lead developer · Laravel, Inertia, React 19, TypeScript</em>
+        <p>Multi-tenant HR SaaS that replaced spreadsheets and chat. One approval flows from leave request to payroll, with no re-encoding. 1,300+ commits.</p></div>
+      <div class="proj"><b>School System</b> <em>Laravel, Inertia, React</em>
+        <p>Took a private academy’s front end off mock data and built the real back end, with roles for registrars, teachers and parents. 600+ commits.</p></div>
+      <div class="proj"><b>Training Hub</b> <em>Laravel, React</em>
+        <p>One system for training batches, trainers and trainees, with role-based access. 300+ commits.</p></div>
+      <div class="proj"><b>Ticketing Desk</b> <em>Laravel, Queues, Mail</em>
+        <p>Issues reported by call, email or walk-in now follow one ticket workflow with SLA timers, escalation and email updates.</p></div>
+      <div class="proj"><b>Donation Platform, HR Information, Asset Inventory</b> <em>React, PHP, MySQL · 2024–25</em>
+        <p>Donor and pledge tracking for a nonprofit, an employee records system and a company asset inventory.</p></div>
+    </div>
+    <div class="job">
+      <div class="job-head"><b>Frontend Web Developer (Immersion)</b><span>Nov 2018</span></div>
+      <p class="org">Frontline Business Solutions, Inc. · 80-hour immersion, responsive front-end work</p>
+    </div>
+
+    <h2>Project</h2>
+    <div class="proj" style="margin-top:0"><b>DisasterResource+</b> <em>Laravel, Inertia, React · github.com/Emmszhii/laravel-drs</em>
+      <p>Supply readiness system for CDRRMO San Pablo City: stock levels per item and location, so low supplies are flagged before a storm.</p></div>
+
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Back end</dt><dd>Laravel 12, Inertia, Sanctum, Reverb, PHP</dd>
+      <dt>Front end</dt><dd>React 19, TypeScript, Tailwind CSS, Next.js, shadcn/ui</dd>
+      <dt>Mobile</dt><dd>React Native, Expo Router</dd>
+      <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB</dd>
+      <dt>Services</dt><dd>Python, FastAPI, PuLP</dd>
+      <dt>Ops</dt><dd>Docker, GitHub Actions, Claude Code</dd>
+    </dl>
+
+    <div class="two">
+      <div>
+        <h2>Education</h2>
+        <p><b style="font-weight:500">BS Computer Science</b>, 2023<br><span class="muted">LSPU – San Pablo City Campus</span></p>
+        <p><b style="font-weight:500">TechVoc: ICT</b>, 2018<br><span class="muted">San Pablo Colleges</span></p>
+      </div>
+      <div>
+        <h2>Certifications</h2>
+        <p>Certificate of Completion, 80-hour Immersion<br><span class="muted">Frontline Business Solutions, Inc.</span></p>
+        <p>Responsive Web Design<br><span class="muted">freeCodeCamp</span></p>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
