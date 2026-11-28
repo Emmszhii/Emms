@@ -14,7 +14,8 @@ Build notes: the "Read the case study" button only shows when a project has a `l
 2. **Projects: business and real-world systems only.** No personal or practice projects (Forkify, Expense Tracker, Food Order, Face Detection, Present Meet, MacroZone and so on).
 3. **Work section: big names with a fixed preview.** The pinned "torn title" layout was rejected.
 4. **Remove** the fake testimonials (lorem ipsum with stock avatars) and the lorem ipsum services.
-5. **Data source:** the work account `EmmanuelManalo` (and the FrontlineBusinessDev org it belongs to), plus DisasterResource+ from `Emmszhii`.
+5. **Plain language (2026-11-29):** no tool names or technical jargon on the site or the CV. Say what problem was solved and what changed for the people using it. The Stack section became "What I can help with", project tags were removed and "commits" became "updates".
+6. **Data source:** the work account `EmmanuelManalo` (and the FrontlineBusinessDev org it belongs to), plus DisasterResource+ from `Emmszhii`.
 
 ## Design tokens
 
@@ -40,7 +41,7 @@ Type: **Red Hat Display 900** for display text (uppercase, tracking -0.04em) and
 | 1 | Hero | Name on two lines (EMMANUEL in ink, MANALO in green), the photo on the right, a dot reading "Open to new projects", one sentence, buttons "Start a project" and "See the work". Nav: Work, Stack, Contact, Download CV. |
 | 2 | About | Statement: "I turn paper forms and spreadsheets into systems people use every day." Two paragraphs. Stats: 3,300+ commits on client work, 10+ business systems, first line of code 2018. |
 | 3 | Problems I've solved | A list of large project names on the left. A sticky preview card on the right shows an interface fragment, Problem, Built, tech tags and a case study link. Hover or focus swaps the preview. |
-| 4 | Stack | A one-size table: area, tools, Daily or Projects. |
+| 4 | What I can help with | A one-size table: what I offer, what it means for the client. |
 | 5 | Shipping right now | Commit counts per client system, generated at build time (see below). |
 | 6 | Contact | The email in large type, then link tiles for GitHub (EmmanuelManalo), LinkedIn and Résumé. |
 | 7 | Footer | A green field holding four columns and the full-width name. |

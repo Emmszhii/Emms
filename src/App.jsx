@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { profile, about, projects, stack, links } from './data/portfolio';
+import { profile, about, projects, help, links } from './data/portfolio';
 import activity from './data/activity.json';
 
 // Adds .in to every [data-reveal] block as it scrolls into view; CSS does the stagger.
@@ -28,7 +28,7 @@ const Hero = () => (
       </span>
       <nav aria-label="Main">
         <a href="#work">Work</a>
-        <a href="#stack">Stack</a>
+        <a href="#help">How I help</a>
         <a href="#contact">Contact</a>
         <a className="btn" href={profile.cv} download="Emmanuel-Manalo-CV.pdf">
           Download CV
@@ -163,13 +163,6 @@ const Work = () => {
               <br />
               <b>Built:</b> {p.built}
             </p>
-            <div className="tags">
-              {p.tags.map((t) => (
-                <span className="tag" key={t}>
-                  {t}
-                </span>
-              ))}
-            </div>
             {p.link && (
               <a className="btn" href={p.link.href} target="_blank" rel="noreferrer">
                 {p.link.label}
@@ -182,16 +175,15 @@ const Work = () => {
   );
 };
 
-const Stack = () => (
-  <section className="stack" id="stack" data-reveal>
-    <h2 className="h2">What I build with in 2026</h2>
+const Help = () => (
+  <section className="stack" id="help" data-reveal>
+    <h2 className="h2">What I can help with</h2>
     <table className="lineup">
       <tbody>
-        {stack.map(([area, tools, use]) => (
-          <tr key={tools}>
-            <td>{area}</td>
-            <td>{tools}</td>
-            <td>{use}</td>
+        {help.map(([what, detail]) => (
+          <tr key={what}>
+            <td>{what}</td>
+            <td>{detail}</td>
           </tr>
         ))}
       </tbody>
@@ -218,7 +210,7 @@ const Activity = () => {
       <div className="cols">
         <div>
           <h2 className="h2">Shipping right now</h2>
-          <p>My commits on client systems, counted from GitHub each time the site is built. Code stays private; only the numbers are shown.</p>
+          <p>Systems I am working on for clients now, with the number of updates I have delivered to each. The count refreshes every day; the work itself stays private.</p>
           <span className="pulse">Last count: {fmtDate(activity.builtAt, true)}</span>
         </div>
         <ul className="repos">
@@ -227,7 +219,7 @@ const Activity = () => {
               <b>{project.name}</b>
               <p>{project.summary}</p>
               <div className="meta">
-                <span>{commits.toLocaleString('en-US')} commits</span>
+                <span>{commits.toLocaleString('en-US')} updates</span>
                 <span>{isRecent(lastPush) ? 'this week' : fmtDate(lastPush)}</span>
               </div>
             </li>
@@ -267,7 +259,7 @@ const Footer = () => (
       <ul>
         <li>Pages</li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#stack">Stack</a></li>
+        <li><a href="#help">How I help</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <ul>
@@ -291,7 +283,6 @@ const Footer = () => (
     </svg>
     <div className="legal">
       <span>© {new Date().getFullYear()} Emmanuel Manalo</span>
-      <span>Built with React</span>
     </div>
   </footer>
 );
@@ -304,7 +295,7 @@ const App = () => {
       <main>
         <About />
         <Work />
-        <Stack />
+        <Help />
         <Activity />
         <Contact />
       </main>

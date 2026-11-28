@@ -1,5 +1,6 @@
 // All site content. Components only map over this, so a new project is one new entry.
 // Project labels stay generic until the clients allow their real names (docs/REDESIGN-HANDOFF.md).
+// Copy is plain language: the problem and what changed for the people using it, no tool names.
 // Preview tables are drawn with sample data, never real records.
 import cv from '../assets/EmmsCV.pdf';
 import photo from '../assets/emms-photo.jpg';
@@ -11,20 +12,20 @@ export const profile = {
   cv,
   email: 'emmanuelmanalo707@gmail.com',
   intro:
-    'Fullstack developer in San Pablo City, Laguna. I build the HR, school and operations systems that offices run their day on.',
+    'Web developer in San Pablo City, Laguna. I replace spreadsheets, paper forms and phone calls with systems offices and schools use every day.',
   location: ['San Pablo City', 'Laguna, Philippines'],
 };
 
 export const about = {
   lead: ['I turn paper forms and spreadsheets into ', 'systems people use every day', '.'],
   paragraphs: [
-    'I build the systems that offices, schools and organisations run their day on: HR and payroll, school records, ticketing, inventory and donations. Laravel and Inertia on the back, React and TypeScript on the front.',
-    'Developer at Frontline Business Solutions. BS Computer Science, Laguna State Polytechnic University, 2023.',
+    'Most offices I work with run on spreadsheets, paper forms and group chats. Requests get lost, data gets typed in twice and nobody can see the whole picture. I build the system that fixes that, then keep it running.',
+    'Web Developer / IT Professional at Frontline Business Solutions since 2024. MS Information Technology in progress; BS Computer Science, Laguna State Polytechnic University, 2023.',
   ],
   stats: [
-    { value: '3,300+', label: 'Commits on client work' },
-    { value: '10+', label: 'Business systems shipped' },
-    { value: '2018', label: 'First line of code' },
+    { value: '40', label: 'Staff use my systems every day' },
+    { value: '10 min', label: 'To release an update, down from an hour' },
+    { value: '10×', label: 'Faster pages after tuning' },
   ],
 };
 
@@ -34,12 +35,11 @@ export const projects = [
     id: 'hr-payroll',
     name: 'HR & Payroll',
     title: 'HR & Payroll Platform',
-    sector: 'HR SaaS',
+    sector: 'HR',
     year: 2026,
-    summary: 'Multi-tenant HR platform: core HR, approvals, payroll.',
+    summary: 'Leave, approvals and payroll in one place, for several companies.',
     problem: 'HR ran on spreadsheets and chat. Leave, approvals and payroll were typed in twice.',
-    built: 'A multi-tenant HR platform where one approval flows from request to payroll. Lead developer.',
-    tags: ['Laravel', 'Inertia', 'React 19', 'TypeScript', 'Multi-tenant'],
+    built: 'One HR system, shared by several companies, where a single approval flows from the leave request all the way to payroll.',
     ui: {
       title: 'Leave requests · awaiting you',
       count: '3 of 14',
@@ -58,10 +58,9 @@ export const projects = [
     title: 'School System',
     sector: 'Education',
     year: 2026,
-    summary: 'Records, classes and roles for a private academy.',
-    problem: 'The school had a front end running on mock data and nothing behind it.',
-    built: 'A real Laravel back end with roles for registrars, teachers and parents.',
-    tags: ['Laravel', 'Inertia', 'React', 'Role-based access'],
+    summary: 'Records, classes and grades for a private academy.',
+    problem: 'The school had screens that looked finished but nothing behind them, so no record was ever saved.',
+    built: 'The working system behind it, where registrars, teachers and parents each see only what they need.',
     ui: {
       title: 'Grade 7 · Section A',
       count: '32 learners',
@@ -80,20 +79,19 @@ export const projects = [
     title: 'Ticketing Desk',
     sector: 'Support',
     year: 2026,
-    summary: 'Ticketing for a web department’s clients.',
+    summary: 'Every client issue tracked until it is fixed.',
     problem: 'Issues came in by call, email and walk-in, and some were never followed up.',
-    built: 'A ticket workflow with SLA timers, escalation and email updates to the client.',
-    tags: ['Laravel', 'Inertia', 'React', 'Queues', 'Mail'],
+    built: 'One place for every issue, with response deadlines, automatic escalation and email updates to the client.',
     ui: {
-      title: 'Open tickets · breaching soon',
+      title: 'Open tickets · due soon',
       count: '4 of 27',
-      columns: ['Ticket', 'Client', 'Priority', 'SLA used'],
+      columns: ['Ticket', 'Client', 'Priority', 'Time used'],
       rows: [
         ['#1042', 'Client A', 'High', 88],
         ['#1039', 'Client B', 'Normal', 55],
         ['#1035', 'Client C', 'Low', 20],
       ],
-      note: 'Escalates on its own when the SLA runs out.',
+      note: 'Escalates on its own when the deadline runs out.',
     },
   },
   {
@@ -102,10 +100,9 @@ export const projects = [
     title: 'Training Hub',
     sector: 'Training',
     year: 2026,
-    summary: 'Training batches, trainers and trainees.',
-    problem: 'Batches, trainers and trainee records were tracked in separate sheets.',
-    built: 'One system for training batches, trainers and trainees, with role-based access.',
-    tags: ['Laravel', 'React', 'Role-based access'],
+    summary: 'Training batches, trainers and trainees in one place.',
+    problem: 'Batches, trainers and trainee records were kept in separate sheets.',
+    built: 'One system for every batch, where trainers see only their own trainees and progress.',
     ui: {
       title: 'Batch 14 · in progress',
       count: '18 trainees',
@@ -125,10 +122,9 @@ export const projects = [
     sector: 'Government',
     year: 2026,
     summary: 'Supply readiness for a city disaster office.',
-    problem: 'The city disaster office could not see at a glance which supplies were running low.',
-    built: 'A supply readiness system for CDRRMO San Pablo City, with stock levels per item and location.',
-    tags: ['Laravel', 'Inertia', 'React'],
-    link: { label: 'View the code', href: 'https://github.com/Emmszhii/laravel-drs' },
+    problem: 'The city disaster office could not see at a glance what supplies it had or what to buy next.',
+    built: 'A system for CDRRMO San Pablo City that shows stock as it changes, plans each quarter’s restocking within budget and replaces the paper request forms.',
+    link: { label: 'See the project', href: 'https://github.com/Emmszhii/laravel-drs' },
     ui: {
       title: 'Supply readiness · warehouse',
       count: '6 low',
@@ -142,15 +138,35 @@ export const projects = [
     },
   },
   {
+    id: 'car-rental',
+    name: 'Car Rental',
+    title: 'Car Rental & Booking',
+    sector: 'Car rental',
+    year: 2024,
+    summary: 'Online booking and fleet tracking for a car rental business.',
+    problem: 'Vehicles and reservations were tracked in spreadsheets.',
+    built: 'Customers book online, and staff see every vehicle, booking and employee in one place.',
+    ui: {
+      title: 'Bookings · this week',
+      count: '9 cars out',
+      columns: ['Vehicle', 'Customer', 'Dates', 'Booked'],
+      rows: [
+        ['Sedan 04', 'Customer A', 'Dec 3–5', 100],
+        ['SUV 02', 'Customer B', 'Dec 6', 50],
+        ['Van 01', 'Customer C', 'Dec 8–9', 70],
+      ],
+      note: 'No more double bookings on the same car.',
+    },
+  },
+  {
     id: 'donation',
     name: 'Donation Platform',
     title: 'Donation Platform',
     sector: 'Nonprofit',
     year: 2025,
-    summary: 'Donor and donation tracking for a nonprofit.',
+    summary: 'Donors and donations tracked for a nonprofit.',
     problem: 'Donors and donations were tracked by hand.',
-    built: 'A platform that tracks donors, pledges and donations in one place.',
-    tags: ['React', 'PHP', 'MySQL'],
+    built: 'One place for donors, pledges and payments, so the team knows who gave and who still owes.',
     ui: {
       title: 'Pledges · this month',
       count: '42 donors',
@@ -168,10 +184,9 @@ export const projects = [
     title: 'HR Information',
     sector: 'HR',
     year: 2024,
-    summary: 'Employee records and HR information.',
+    summary: 'Employee records in one place.',
     problem: 'Employee records lived in folders and spreadsheets.',
-    built: 'An HR information system for employee records, leave and documents.',
-    tags: ['React', 'PHP', 'MySQL'],
+    built: 'One place for employee records, leave and documents, searchable in seconds.',
     ui: {
       title: 'Employees · active',
       count: '128',
@@ -189,10 +204,9 @@ export const projects = [
     title: 'Asset Inventory',
     sector: 'Operations',
     year: 2024,
-    summary: 'Company asset inventory.',
+    summary: 'Who has which company asset, and in what condition.',
     problem: 'Nobody knew which laptop or chair was with whom.',
-    built: 'An inventory of company assets, who holds them and their condition.',
-    tags: ['React', 'PHP', 'MySQL'],
+    built: 'A list of every company asset, who holds it and its condition.',
     ui: {
       title: 'Assets · assigned',
       count: '312',
@@ -206,19 +220,18 @@ export const projects = [
   },
 ];
 
-export const stack = [
-  ['Back end', 'Laravel 12, Inertia, Sanctum, Reverb', 'Daily'],
-  ['Front end', 'React 19, TypeScript, Tailwind CSS', 'Daily'],
-  ['Front end', 'Next.js, shadcn/ui', 'Projects'],
-  ['Mobile', 'React Native, Expo Router', 'Projects'],
-  ['Data', 'PostgreSQL, MySQL, MongoDB', 'Daily'],
-  ['Services', 'Python, FastAPI, PuLP', 'Projects'],
-  ['Ops', 'Docker, GitHub Actions', 'Daily'],
-  ['Workflow', 'Claude Code, AI-assisted review', 'Daily'],
+// What I can help with: [what, what it means for you].
+export const help = [
+  ['Paperwork into systems', 'Spreadsheets and paper forms become one system your team uses every day.'],
+  ['Approvals that move', 'Requests go from staff to manager to payroll without anyone retyping them.'],
+  ['Online booking and payments', 'Customers book and pay online and get a text when something changes.'],
+  ['Dashboards', 'Stock, requests and deadlines at a glance, before they become problems.'],
+  ['Automatic routine work', 'Reports, backups and data updates run on their own.'],
+  ['Budget planning tools', 'Plans that make the most of a limited budget.'],
 ];
 
 export const links = [
-  { label: 'GitHub', detail: 'EmmanuelManalo', href: 'https://github.com/EmmanuelManalo' },
+  { label: 'GitHub', detail: 'Emmszhii', href: 'https://github.com/Emmszhii' },
   { label: 'LinkedIn', detail: 'emmszhii', href: 'https://www.linkedin.com/in/emmszhii/' },
   { label: 'Résumé', detail: 'PDF', href: cv },
 ];
