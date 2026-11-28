@@ -1,6 +1,8 @@
 # Portfolio redesign 2026: handoff
 
-Status: **design approved 2026-11-29**. The React site is not built yet. This file is the spec for whoever builds it.
+Status: **design approved 2026-11-29. React site built 2026-11-29** on branch `redesign-2026` (`src/App.jsx`, `src/index.css`, `src/data/`, `scripts/fetch-activity.mjs`, `.github/workflows/activity.yml`). Still open: the owner checks below, and the repo secrets `WORK_GH_TOKEN` and `WORK_REPOS` (the id → repo list, same shape as `docs/private/work-repos.json`).
+
+Build notes: the "Read the case study" button only shows when a project has a `link` (now only DisasterResource+, to its public repo), because no case study pages exist yet. The contact form (EmailJS) was dropped with the old contact section; the email link and tiles replace it.
 
 - Approved mockup (static HTML): [`design-mockups/v3/mockup/index.html`](../design-mockups/v3/mockup/index.html)
 - Screenshots: [`design-mockups/v3/`](../design-mockups/v3/) (desktop and mobile)

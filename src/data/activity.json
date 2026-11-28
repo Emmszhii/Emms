@@ -1,0 +1,40 @@
+{
+  "builtAt": "2026-11-28",
+  "projects": [
+    {
+      "id": "hr-payroll",
+      "commits": 1363,
+      "lastPush": "2026-11-27"
+    },
+    {
+      "id": "school",
+      "commits": 608,
+      "lastPush": "2026-11-28"
+    },
+    {
+      "id": "training",
+      "commits": 305,
+      "lastPush": "2026-10-14"
+    },
+    {
+      "id": "hris",
+      "commits": 169,
+      "lastPush": "2026-08-04"
+    },
+    {
+      "id": "ticketing",
+      "commits": 135,
+      "lastPush": "2026-10-16"
+    },
+    {
+      "id": "donation",
+      "commits": 118,
+      "lastPush": "2026-11-27"
+    },
+    {
+      "id": "assets",
+      "commits": 109,
+      "lastPush": "2026-05-22"
+    }
+  ]
+}

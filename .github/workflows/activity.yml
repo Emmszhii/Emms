@@ -1,0 +1,33 @@
+name: Refresh activity
+
+# Recounts commits on client systems and commits src/data/activity.json.
+# Secrets: WORK_GH_TOKEN (read access to the work repos) and WORK_REPOS (id -> repo list JSON).
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-activity.mjs
+        env:
+          WORK_GH_TOKEN: ${{ secrets.WORK_GH_TOKEN }}
+          WORK_REPOS: ${{ secrets.WORK_REPOS }}
+      - name: Commit if changed
+        run: |
+          git diff --quiet src/data/activity.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh activity counts [skip ci]"
+          git push
