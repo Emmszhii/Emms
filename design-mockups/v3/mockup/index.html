@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emmanuel Manalo — Fullstack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@900&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d0b; --surface:#111613; --surface2:#17201b;
+  --ink:#e8efe9; --muted:#8b9d92;
+  --accent:#3ddc84; --accent-ink:#04110a; --deep:#0d1a13;
+  --m:clamp(16px,2.6vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 clamp(1.0625rem,1rem + .25vw,1.1875rem)/1.5 "Red Hat Text",system-ui,sans-serif}
+a{color:inherit}
+.display{font-family:"Red Hat Display",sans-serif;font-weight:900;letter-spacing:-.04em;line-height:.88;text-transform:uppercase}
+.h2{font-family:"Red Hat Display";font-weight:900;letter-spacing:-.035em;line-height:.95;font-size:clamp(40px,5vw,76px)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 1.4em;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:500;text-decoration:none}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+section{padding:0 var(--m)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;padding:24px var(--m) 40px;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;position:relative;z-index:2}
+.top nav{display:flex;gap:28px;align-items:center}
+.top nav a{text-decoration:none}
+.mark{font-family:"Red Hat Display";font-weight:900;font-size:22px;letter-spacing:-.04em}
+.mark i{font-style:normal;color:var(--accent)}
+.hero h1{margin-top:12vh;font-size:clamp(70px,14.2vw,220px);position:relative;z-index:2}
+.hero h1 span{display:block}
+.hero h1 .l2{color:var(--accent)}
+.hero .photo{position:absolute;right:var(--m);bottom:0;width:min(34vw,500px);height:86%;z-index:1;background:var(--surface)}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.hero .foot{position:relative;z-index:2}
+.hero .foot p{max-width:34ch;font-size:18px}
+.hero .row{display:flex;gap:16px;align-items:center;margin-top:20px}
+.hero .avail{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);margin-bottom:18px}
+.hero .avail::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+/* ABOUT — statement + three numbers */
+.about{padding-top:180px;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+.about p.lead{font-size:clamp(22px,2.1vw,32px);line-height:1.3;max-width:24ch}
+.about p.lead em{font-style:normal;color:var(--accent)}
+.about .side p{max-width:52ch}
+.about .side p+p{margin-top:16px;color:var(--muted)}
+.about dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.about dt{font-size:14px;color:var(--muted);margin-top:6px}
+.about dd{font-family:"Red Hat Display";font-weight:900;font-size:clamp(36px,3.6vw,56px);letter-spacing:-.03em;line-height:1;order:-1}
+.about dl div{display:flex;flex-direction:column;background:var(--surface);padding:24px;border-radius:16px}
+
+/* WORK — big names, fixed preview */
+.work{padding-top:200px}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.work-head p{max-width:34ch;color:var(--muted);font-size:16px}
+.work-grid{display:grid;grid-template-columns:7fr 5fr;gap:4vw;align-items:start}
+.names{list-style:none}
+.names li a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:24px;padding:14px 0;text-decoration:none;color:var(--muted)}
+.names li a b{font-family:"Red Hat Display";font-weight:900;font-size:clamp(36px,4.6vw,72px);letter-spacing:-.035em;line-height:1;transition:color .2s}
+.names li a span{font-size:15px;text-align:right}
+.names li.on a{color:var(--ink)}
+.names li.on a b{color:var(--accent)}
+.preview{position:sticky;top:10vh;background:var(--surface);border-radius:20px;overflow:hidden}
+.preview .shot{aspect-ratio:4/3;background:var(--deep);display:grid;place-items:center;padding:24px}
+.preview .body{padding:24px}
+.preview .body h3{font-size:22px;font-weight:500;margin-bottom:8px}
+.preview .body p{font-size:16px;color:var(--muted)}
+.preview .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.tag{font-size:13px;background:var(--surface2);padding:4px 12px;border-radius:999px}
+.preview .row{display:flex;gap:12px}
+.preview .row .btn{min-height:44px;font-size:15px}
+
+/* DRS fragment */
+[data-ui]{width:100%;background:#12241a;border-radius:10px;padding:18px;font-size:13px;color:#dfe9e2}
+[data-ui] .h{display:flex;justify-content:space-between;color:#9fb8a8;margin-bottom:10px}
+[data-ui] table{width:100%;border-collapse:collapse}
+[data-ui] td,[data-ui] th{padding:7px 4px;border-bottom:1px solid #22402f;text-align:left;font-weight:400}
+[data-ui] th{color:#9fb8a8}
+[data-ui] .bar{height:7px;background:#22402f;border-radius:4px;overflow:hidden;min-width:60px}
+[data-ui] .bar i{display:block;height:100%;background:var(--accent)}
+[data-ui] .note{margin-top:10px;color:#c5d6cb}
+
+/* STRIP of other screenshots */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:80px}
+.strip figure{background:var(--surface);border-radius:16px;overflow:hidden}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block}
+.strip figcaption{padding:14px 16px;font-size:15px;display:flex;justify-content:space-between}
+.strip figcaption span:last-child{color:var(--muted)}
+
+/* STACK — line-up at one size */
+.stack{padding-top:200px}
+.stack .h2{margin-bottom:56px;max-width:14ch}
+.lineup{width:100%;border-collapse:collapse;font-size:clamp(20px,2vw,28px)}
+.lineup td{padding:14px 0;vertical-align:top}
+.lineup tr:nth-child(odd) td{background:var(--surface)}
+.lineup td:first-child{padding-left:20px;color:var(--muted);width:22%}
+.lineup td:last-child{padding-right:20px;text-align:right;color:var(--accent);width:16%}
+
+/* GITHUB — live */
+.live{margin-top:200px;padding-top:96px;padding-bottom:96px;background:var(--surface)}
+.live .cols{display:grid;grid-template-columns:5fr 7fr;gap:5vw}
+.live .cols>div>p{margin-top:24px;max-width:36ch;color:var(--muted)}
+.live .pulse{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:15px}
+.live .pulse::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.repos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.repos li{background:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:170px}
+.repos b{font-family:"Red Hat Display";font-weight:900;font-size:22px;letter-spacing:-.02em}
+.repos p{font-size:15px;color:var(--muted);flex:1}
+.repos .meta{display:flex;justify-content:space-between;font-size:14px}
+.repos .meta span:first-child{color:var(--accent)}
+
+/* CONTACT */
+.contact{padding-top:200px;padding-bottom:160px}
+.contact .big{display:block;font-family:"Red Hat Display";font-weight:900;font-size:clamp(26px,5.2vw,84px);letter-spacing:-.04em;line-height:1;text-decoration:none;color:var(--accent);overflow-wrap:anywhere}
+.contact p{margin:24px 0 40px;max-width:44ch;color:var(--muted)}
+.contact .links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.contact .links a{background:var(--surface);border-radius:16px;padding:24px;text-decoration:none;display:flex;justify-content:space-between;font-size:20px}
+.contact .links a span{color:var(--muted);font-size:16px}
+
+/* FOOTER */
+footer{background:var(--accent);color:var(--accent-ink);padding:40px var(--m) 24px}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:15px;margin-bottom:120px}
+footer .cols li{list-style:none;padding:3px 0;opacity:.75} footer .cols li:first-child{opacity:1;font-weight:500}
+footer svg{width:100%;display:block}
+footer .legal{font-size:13px;margin-top:16px;display:flex;justify-content:space-between}
+
+@media (max-width:1000px){
+  .live .cols,.work-grid,.about{grid-template-columns:1fr}
+  .preview{position:static}
+  .strip{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .top nav a:not(.btn){display:none}
+  .top .btn{min-height:44px;padding:0 1em;font-size:14px}
+  .hero{grid-template-rows:auto auto auto auto}
+  .hero h1{font-size:16.5vw;margin-top:6vh}
+  .hero .photo{position:static;width:100%;height:auto;aspect-ratio:4/5;margin:32px 0}
+  .about,.work,.stack,.contact{padding-top:110px}
+  .about dl{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .about dl div{padding:16px}
+  .work-head{flex-direction:column;align-items:start}
+  .names li a b{font-size:9vw}
+  .names li a{grid-template-columns:1fr;gap:4px}
+  .names li a span{font-size:14px;text-align:left}
+  .lineup{font-size:17px}
+  .lineup td:first-child{width:30%;padding-left:12px}.lineup td:last-child{padding-right:12px}
+  .live{margin-top:110px}
+  .repos{grid-template-columns:1fr}
+  .contact .links{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr;margin-bottom:64px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top">
+    <span class="mark">EM<i>.</i></span>
+    <nav><a href="#work">Work</a><a href="#stack">Stack</a><a href="#contact">Contact</a><a class="btn" href="cv.pdf">Download CV</a></nav>
+  </div>
+  <h1 class="display"><span>Emmanuel</span><span class="l2">Manalo</span></h1>
+  <figure class="photo"><img src="img/emms-photo.jpg" alt="Emmanuel Manalo in a black Frontline Business Solutions jacket" width="1333" height="2000"></figure>
+  <div class="foot">
+    <span class="avail">Open to new projects</span>
+    <p>Fullstack developer in San Pablo City, Laguna. I build the HR, school and operations systems that offices run their day on.</p>
+    <div class="row"><a class="btn" href="#contact">Start a project →</a><a class="btn ghost" href="#work">See the work</a></div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div>
+    <h2 class="h2" style="margin-bottom:32px">About me</h2>
+    <p class="lead">I turn paper forms and spreadsheets into <em>systems people use every day</em>.</p>
+  </div>
+  <div class="side">
+    <p>I build the systems that offices, schools and organisations run their day on: HR and payroll, school records, ticketing, inventory and donations. Laravel and Inertia on the back, React and TypeScript on the front.</p>
+    <p>Developer at Frontline Business Solutions. BS Computer Science, Laguna State Polytechnic University, 2023.</p>
+    <dl>
+      <div><dd>3,300+</dd><dt>Commits on client work</dt></div>
+      <div><dd>10+</dd><dt>Business systems shipped</dt></div>
+      <div><dd>2018</dd><dt>First line of code</dt></div>
+    </dl>
+  </div>
+</section>
+<section class="work" id="work">
+  <div class="work-head">
+    <h2 class="h2">Problems I've solved</h2>
+    <p>Systems built for real offices, schools and organisations. Each one replaced a spreadsheet, a paper form or a phone call.</p>
+  </div>
+  <div class="work-grid">
+    <ul class="names">
+      <li class="on"><a href="#"><b>HR &amp; Payroll</b><span>HR SaaS · 2026</span></a></li>
+      <li><a href="#"><b>School System</b><span>Education · 2026</span></a></li>
+      <li><a href="#"><b>Ticketing Desk</b><span>Support · 2026</span></a></li>
+      <li><a href="#"><b>Training Hub</b><span>Training · 2026</span></a></li>
+      <li><a href="#"><b>DisasterResource+</b><span>Government · 2026</span></a></li>
+      <li><a href="#"><b>Donation Platform</b><span>Nonprofit · 2025</span></a></li>
+      <li><a href="#"><b>HR Information</b><span>HR · 2024</span></a></li>
+      <li><a href="#"><b>Asset Inventory</b><span>Operations · 2024</span></a></li>
+    </ul>
+    <aside class="preview">
+      <div class="shot"><div data-ui>
+        <div class="h"><span>Leave requests · awaiting you</span><span>3 of 14</span></div>
+        <table><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Balance</th></tr>
+          <tr><td>J. Santos</td><td>Vacation</td><td>Dec 22–26</td><td><div class="bar"><i style="width:60%"></i></div></td></tr>
+          <tr><td>M. Reyes</td><td>Sick</td><td>Dec 2</td><td><div class="bar"><i style="width:85%"></i></div></td></tr>
+          <tr><td>A. Cruz</td><td>Vacation</td><td>Jan 2–3</td><td><div class="bar"><i style="width:30%"></i></div></td></tr></table>
+        <p class="note">Approving updates payroll. No re-encoding.</p>
+      </div></div>
+      <div class="body">
+        <h3>HR &amp; Payroll Platform</h3>
+        <p><b style="color:var(--ink);font-weight:500">Problem:</b> HR ran on spreadsheets and chat. Leave, approvals and payroll were typed in twice.<br><b style="color:var(--ink);font-weight:500">Built:</b> a multi-tenant HR platform where one approval flows from request to payroll. Lead developer, 1,300+ commits.</p>
+        <div class="tags"><span class="tag">Laravel 13</span><span class="tag">Inertia</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Multi-tenant</span></div>
+        <div class="row"><a class="btn" href="#">Read the case study</a></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="stack" id="stack">
+  <h2 class="h2">What I build with in 2026</h2>
+  <table class="lineup">
+    <tr><td>Back end</td><td>Laravel 12, Inertia, Sanctum, Reverb</td><td>Daily</td></tr>
+    <tr><td>Front end</td><td>React 19, TypeScript, Tailwind CSS</td><td>Daily</td></tr>
+    <tr><td>Front end</td><td>Next.js, shadcn/ui</td><td>Projects</td></tr>
+    <tr><td>Mobile</td><td>React Native, Expo Router</td><td>Projects</td></tr>
+    <tr><td>Data</td><td>PostgreSQL, MySQL, MongoDB</td><td>Daily</td></tr>
+    <tr><td>Services</td><td>Python, FastAPI, PuLP</td><td>Projects</td></tr>
+    <tr><td>Ops</td><td>Docker, GitHub Actions</td><td>Daily</td></tr>
+    <tr><td>Workflow</td><td>Claude Code, AI-assisted review</td><td>Daily</td></tr>
+  </table>
+</section>
+
+<section class="live" id="activity">
+  <div class="cols">
+    <div>
+      <h2 class="h2">Shipping right now</h2>
+      <p>My commits on client systems, counted from GitHub each time the site is built. Code stays private; only the numbers are shown.</p>
+      <span class="pulse">Last build: today</span>
+    </div>
+    <ul class="repos">
+      <li><b>HR &amp; Payroll</b><p>Multi-tenant HR platform: core HR, approvals, payroll.</p><div class="meta"><span>1,363 commits</span><span>this week</span></div></li>
+      <li><b>School System</b><p>Records, classes and roles for a Christian academy.</p><div class="meta"><span>608 commits</span><span>this week</span></div></li>
+      <li><b>Training Hub</b><p>Training batches, trainers and trainees.</p><div class="meta"><span>305 commits</span><span>Oct 2026</span></div></li>
+      <li><b>Ticketing Desk</b><p>Ticketing for the web department's clients.</p><div class="meta"><span>135 commits</span><span>Oct 2026</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="h2" style="margin-bottom:32px">Let's work together</h2>
+  <a class="big" href="mailto:emmanuelmanalo707@gmail.com">emmanuelmanalo707@gmail.com</a>
+  <p>Tell me what the app needs to do. I reply within one to two days.</p>
+  <div class="links">
+    <a href="https://github.com/EmmanuelManalo">GitHub <span>EmmanuelManalo →</span></a>
+    <a href="https://www.linkedin.com/in/emmszhii/">LinkedIn <span>emmszhii →</span></a>
+    <a href="cv.pdf">Résumé <span>PDF →</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="cols">
+    <ul><li>Based in</li><li>San Pablo City</li><li>Laguna, Philippines</li></ul>
+    <ul><li>Pages</li><li>Work</li><li>Stack</li><li>Contact</li></ul>
+    <ul><li>Social</li><li>GitHub</li><li>LinkedIn</li></ul>
+    <ul><li>Status</li><li>Open to projects</li><li>Replies in 1–2 days</li></ul>
+  </div>
+  <svg viewBox="0 0 1000 118" aria-label="Emmanuel Manalo"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs" style="fill:var(--accent-ink);font:900 132px 'Red Hat Display';letter-spacing:-4px">EMMANUEL MANALO</text></svg>
+  <div class="legal"><span>© 2026 Emmanuel Manalo</span><span>Built with React</span></div>
+</footer>
+</body>
+</html>
