@@ -29,5 +29,5 @@ jobs:
           git diff --quiet src/data/activity.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Refresh activity counts [skip ci]"
+          git commit -am "Refresh activity counts"
           git push

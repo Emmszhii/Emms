@@ -1,0 +1,8 @@
+# Cloudflare Pages headers. Hashed build files never change, so cache them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
