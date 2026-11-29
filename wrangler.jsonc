@@ -1,0 +1,10 @@
+// Cloudflare Workers static site: serves the Vite build in dist/.
+// _headers and 404.html in public/ are copied into dist/ and honored here.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
