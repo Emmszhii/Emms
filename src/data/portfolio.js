@@ -10,7 +10,7 @@ export const profile = {
   last: 'Manalo',
   photo,
   cv,
-  email: 'emmanuelmanalo707@gmail.com',
+  email: 'contact@emmanuelmanalo.com',
   intro:
     'Web developer in San Pablo City, Laguna. I replace spreadsheets, paper forms and phone calls with systems offices and schools use every day.',
   location: ['San Pablo City', 'Laguna, Philippines'],
