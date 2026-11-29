@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  Share image template (public/og.png, 1200x630). Same fonts, colors and photo glow as the site.
+  Regenerate after changing it (PowerShell, from the repo root):
+  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot="$PWD\public\og.png" "file:///$PWD/scripts/og.html"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@900&family=Red+Hat+Text:wght@400;500&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #0a0d0b; }
+  body { position: relative; font-family: 'Red Hat Text', sans-serif; color: #e8efe9; }
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font: 900 128px/0.88 'Red Hat Display', sans-serif; letter-spacing: -0.04em; text-transform: uppercase; }
+  h1 span { display: block; color: #3ddc84; }
+  .avail { display: inline-flex; align-items: center; gap: 12px; color: #8b9d92; font-size: 24px; margin-bottom: 28px; }
+  .avail::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: #3ddc84; }
+  p { margin-top: 32px; font-size: 30px; color: #c3d0c7; }
+  p + p { margin-top: 10px; font-size: 24px; color: #8b9d92; }
+  .url { position: absolute; left: 72px; bottom: 44px; font: 500 22px 'Red Hat Text', sans-serif; color: #3ddc84; }
+  .photo { position: absolute; right: 40px; bottom: 0; width: 400px; height: 600px; }
+  /* same glow and bottom fade as the hero photo */
+  .photo::before { content: ''; position: absolute; inset: 6% -22% 8%; background: radial-gradient(closest-side, rgb(61 220 132 / 0.28), transparent); filter: blur(12px); }
+  .photo img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 98%); mask-image: linear-gradient(to bottom, #000 66%, transparent 98%); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <span class="avail">Open to new projects</span>
+    <h1>Emmanuel <span>Manalo</span></h1>
+    <p>Web developer · Laguna, Philippines</p>
+    <p>Systems for offices and schools</p>
+  </div>
+  <div class="url">emmanuelmanalo.com</div>
+  <div class="photo"><img src="../src/assets/emms-photo.webp" alt=""></div>
+</body>
+</html>
