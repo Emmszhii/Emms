@@ -44,7 +44,7 @@ const Hero = () => (
       </span>
     </h1>
     <figure className="photo">
-      <img src={profile.photo} alt="Emmanuel Manalo in a black jacket" width="1333" height="2000" />
+      <img src={profile.photo} alt="Emmanuel Manalo in a black jacket" width="700" height="1050" />
     </figure>
     <div className="foot">
       <span className="avail">Open to new projects</span>
