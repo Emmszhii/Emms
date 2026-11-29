@@ -47,12 +47,12 @@ main > section { padding: 0 var(--m); }
 .top nav a { text-decoration: none; }
 .top nav a:not(.btn):hover { color: var(--accent); }
 .mark { font-family: 'Red Hat Display', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: -0.04em; text-decoration: none; }
-.bar { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 10px var(--m); font-size: 15px; background: rgb(10 13 11 / 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--surface2); transform: translateY(-100%); transition: transform 0.35s var(--ease); }
-.bar.on { transform: none; }
-.bar nav { display: flex; gap: 28px; align-items: center; }
-.bar nav a { text-decoration: none; }
-.bar nav a:not(.btn):hover { color: var(--accent); }
-.bar .btn { min-height: 40px; padding: 0 1.1em; font-size: 14px; }
+.stickybar { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 10px var(--m); font-size: 15px; background: rgb(10 13 11 / 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--surface2); transform: translateY(-100%); transition: transform 0.35s var(--ease); }
+.stickybar.on { transform: none; }
+.stickybar nav { display: flex; gap: 28px; align-items: center; }
+.stickybar nav a { text-decoration: none; }
+.stickybar nav a:not(.btn):hover { color: var(--accent); }
+.stickybar .btn { min-height: 40px; padding: 0 1.1em; font-size: 14px; }
 .mark i { font-style: normal; color: var(--accent); }
 .hero h1 { margin-bottom: clamp(28px, 5vh, 56px); font-size: clamp(56px, 8.6vw, 138px); position: relative; z-index: 2; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
@@ -193,7 +193,7 @@ footer .legal a:hover { color: var(--accent); }
   .hero { min-height: 0; padding-bottom: 32px; }
   .hero .copy { padding-top: 40px; }
   .hero .photo { align-self: center; height: auto; aspect-ratio: 3 / 4; margin-top: 40px; }
-  .bar nav a:not(.btn) { display: none; }
+  .stickybar nav a:not(.btn) { display: none; }
 }
 @media (max-width: 760px) {
   .top nav a:not(.btn) { display: none; }
@@ -225,3 +225,7 @@ footer .legal a:hover { color: var(--accent); }
   html { scroll-behavior: auto; }
   [data-reveal] > * { opacity: 1; transform: none; }
 }
+footer .email { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+footer .copy { all: unset; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; background: rgb(4 17 10 / 0.12); }
+footer .copy:hover { background: rgb(4 17 10 / 0.2); }
+footer .copy:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }

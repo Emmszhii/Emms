@@ -55,7 +55,7 @@ const StickyBar = () => {
     return () => io.disconnect();
   }, []);
   return (
-    <div className={show ? 'bar on' : 'bar'} inert={!show}>
+    <div className={show ? 'stickybar on' : 'stickybar'} inert={!show}>
       <Mark />
       <Nav label="Sticky" />
     </div>
@@ -296,7 +296,7 @@ const Activity = () => {
         <div>
           <Eyebrow n="04">Live</Eyebrow>
           <h2 className="h2">Shipping right now</h2>
-          <p>Systems I am working on for clients now, with the number of updates I have delivered to each. The count refreshes every day; the work itself stays private.</p>
+          <p>Systems I am working on for clients now, with the number of updates I have delivered to each. The work itself stays private.</p>
           <span className="pulse">Last count: {fmtDate(activity.builtAt, true)}</span>
         </div>
         <ul className="repos">
@@ -313,6 +313,25 @@ const Activity = () => {
         </ul>
       </div>
     </section>
+  );
+};
+
+// For visitors without a mail app set up (common on work laptops).
+const CopyEmail = () => {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
+  return (
+    <button type="button" className="copy" onClick={copy} aria-live="polite">
+      {copied ? 'Copied ✓' : 'Copy'}
+    </button>
   );
 };
 
@@ -344,8 +363,9 @@ const Footer = () => {
         <dl>
           <div>
             <dt>Email</dt>
-            <dd>
+            <dd className="email">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <CopyEmail />
             </dd>
           </div>
           <div>
