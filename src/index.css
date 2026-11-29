@@ -61,7 +61,10 @@ main > section { padding: 0 var(--m); }
 .hero h1 .l2 > span { animation-delay: 0.12s; }
 /* Portrait card: green glow lives in the card background, photo is clipped by the rounded corners */
 .hero .photo { position: relative; align-self: end; justify-self: end; width: 100%; max-width: 520px; height: min(76svh, 760px); margin-top: 32px; border-radius: 28px; overflow: hidden; border: 1px solid var(--surface2); background: radial-gradient(ellipse 75% 55% at 50% 32%, rgb(61 220 132 / 0.3), transparent 72%), linear-gradient(#13221a, var(--surface)); animation: fade 1.2s 0.3s var(--ease) both; }
-.hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; transform: scale(1.16); transform-origin: 50% 100%; }
+/* chest-up framing: the source photo ends at the hands, so zoom past them */
+.hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; transform: translateY(-15%) scale(1.32); transform-origin: 50% 30%; }
+/* whole card (background, border, photo) fades into the page, so it has no bottom edge */
+.hero .photo { -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 97%); mask-image: linear-gradient(to bottom, #000 58%, transparent 97%); }
 .hero .foot { position: relative; z-index: 2; animation: fade 0.9s 0.45s var(--ease) both; }
 .hero .foot p { max-width: 38ch; font-size: 18px; color: var(--muted); }
 .hero .foot .claim { max-width: 17ch; margin-bottom: 16px; font: 900 clamp(28px, 2.7vw, 42px) / 1.05 'Red Hat Display', sans-serif; letter-spacing: -0.02em; color: var(--ink); }
@@ -188,7 +191,8 @@ footer .legal a:hover { color: var(--accent); }
   .live .cols, .work-grid, .about, .stack { grid-template-columns: 1fr; }
   .preview, .stack .intro { position: static; }
   .hero { min-height: 0; grid-template-columns: 1fr; }
-  .hero .photo { justify-self: start; width: min(100%, 460px); max-width: none; height: auto; aspect-ratio: 4 / 5; margin-top: 40px; }
+  .hero .photo { justify-self: start; width: min(100%, 460px); max-width: none; height: auto; aspect-ratio: 4 / 5; margin-top: 40px; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .hero { padding-bottom: 0; }
   .bar nav a:not(.btn) { display: none; }
 }
 @media (max-width: 760px) {
