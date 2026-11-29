@@ -68,32 +68,34 @@ const Hero = () => (
       <Mark />
       <Nav label="Main" />
     </div>
-    <h1 className="display">
-      <span className="line">
-        <span>{profile.first}</span>
-      </span>{' '}
-      <span className="line l2">
-        <span>{profile.last}</span>
-      </span>
-    </h1>
+    <div className="copy">
+      <h1 className="display">
+        <span className="line">
+          <span>{profile.first}</span>
+        </span>{' '}
+        <span className="line l2">
+          <span>{profile.last}</span>
+        </span>
+      </h1>
+      <div className="foot">
+        <span className="avail">Open to new projects</span>
+        <p className="claim">
+          I turn spreadsheets into <em>systems people use</em>
+        </p>
+        <p>{profile.intro}</p>
+        <div className="row">
+          <a className="btn" href="#contact">
+            Start a project →
+          </a>
+          <a className="btn ghost" href="#work">
+            See the work
+          </a>
+        </div>
+      </div>
+    </div>
     <figure className="photo">
       <img src={profile.photo} alt="Emmanuel Manalo in a black jacket" width="700" height="1050" />
     </figure>
-    <div className="foot">
-      <span className="avail">Open to new projects</span>
-      <p className="claim">
-        I turn spreadsheets into <em>systems people use</em>
-      </p>
-      <p>{profile.intro}</p>
-      <div className="row">
-        <a className="btn" href="#contact">
-          Start a project →
-        </a>
-        <a className="btn ghost" href="#work">
-          See the work
-        </a>
-      </div>
-    </div>
   </header>
 );
 
