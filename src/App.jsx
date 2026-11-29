@@ -32,9 +32,16 @@ const Nav = ({ label }) => (
 );
 
 const Mark = () => (
-  <a className="mark" href="#top" aria-label="Emmanuel Manalo, back to top">
+  <a className="mark" href="#top">
     EM<i>.</i>
+    <span className="sr"> Emmanuel Manalo, back to top</span>
   </a>
+);
+
+const Eyebrow = ({ n, children }) => (
+  <span className="eyebrow">
+    <b>{n}</b> {children}
+  </span>
 );
 
 // Slim bar that slides in once the hero's own nav has scrolled away.
@@ -64,7 +71,7 @@ const Hero = () => (
     <h1 className="display">
       <span className="line">
         <span>{profile.first}</span>
-      </span>
+      </span>{' '}
       <span className="line l2">
         <span>{profile.last}</span>
       </span>
@@ -74,6 +81,9 @@ const Hero = () => (
     </figure>
     <div className="foot">
       <span className="avail">Open to new projects</span>
+      <p className="claim">
+        I turn spreadsheets into <em>systems people use</em>
+      </p>
       <p>{profile.intro}</p>
       <div className="row">
         <a className="btn" href="#contact">
@@ -90,6 +100,7 @@ const Hero = () => (
 const About = () => (
   <section className="about" id="about" data-reveal>
     <div>
+      <Eyebrow n="01">About</Eyebrow>
       <h2 className="h2">About me</h2>
       <p className="lead">
         {about.lead[0]}
@@ -158,7 +169,10 @@ const Work = () => {
   return (
     <section className="work" id="work" data-reveal>
       <div className="work-head">
-        <h2 className="h2">Problems I've solved</h2>
+        <div>
+          <Eyebrow n="02">Work</Eyebrow>
+          <h2 className="h2">Problems I've solved</h2>
+        </div>
         <p>Systems built for real offices, schools and organisations. Each one replaced a spreadsheet, a paper form or a phone call.</p>
       </div>
       <div className="work-grid">
@@ -226,6 +240,7 @@ const Work = () => {
 const Help = () => (
   <section className="stack" id="help" data-reveal>
     <div className="intro">
+      <Eyebrow n="03">Services</Eyebrow>
       <h2 className="h2">What I can help with</h2>
       <p>If your team retypes the same data, chases approvals in chat or waits on a spreadsheet, one of these fits.</p>
     </div>
@@ -277,6 +292,7 @@ const Activity = () => {
     <section className="live" id="activity" data-reveal>
       <div className="cols">
         <div>
+          <Eyebrow n="04">Live</Eyebrow>
           <h2 className="h2">Shipping right now</h2>
           <p>Systems I am working on for clients now, with the number of updates I have delivered to each. The count refreshes every day; the work itself stays private.</p>
           <span className="pulse">Last count: {fmtDate(activity.builtAt, true)}</span>

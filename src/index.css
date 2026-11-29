@@ -24,6 +24,11 @@ body {
 }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* "01 About" label above each section heading */
+.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow b { font-family: 'Red Hat Display', sans-serif; font-weight: 900; color: var(--accent); letter-spacing: 0; }
+.eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--surface2); }
 .display { font-family: 'Red Hat Display', sans-serif; font-weight: 900; letter-spacing: -0.04em; line-height: 0.88; text-transform: uppercase; }
 .h2 { font-family: 'Red Hat Display', sans-serif; font-weight: 900; letter-spacing: -0.035em; line-height: 0.95; font-size: clamp(40px, 5vw, 76px); }
 .btn { display: inline-flex; align-items: center; gap: 0.5em; min-height: 48px; padding: 0 1.4em; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 500; text-decoration: none; transition: transform 0.2s var(--ease), background 0.2s; }
@@ -52,11 +57,13 @@ main > section { padding: 0 var(--m); }
 .hero h1 .l2 { color: var(--accent); }
 .hero h1 .l2 > span { animation-delay: 0.12s; }
 .hero .photo::before { content: ''; position: absolute; inset: 8% -18% 10%; z-index: -1; background: radial-gradient(closest-side, rgb(61 220 132 / 0.22), transparent); filter: blur(10px); }
-.hero .photo { position: absolute; right: var(--m); bottom: 0; width: min(34vw, 500px); height: 86%; z-index: 1; animation: fade 1.2s 0.3s var(--ease) both; }
+.hero .photo { position: absolute; right: var(--m); bottom: 0; width: min(38vw, 560px); height: 92%; z-index: 1; animation: fade 1.2s 0.3s var(--ease) both; }
 /* mask fades the waist into the page so the photo has no hard bottom edge */
 .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); }
 .hero .foot { position: relative; z-index: 2; animation: fade 0.9s 0.45s var(--ease) both; }
-.hero .foot p { max-width: 34ch; font-size: 18px; }
+.hero .foot p { max-width: 38ch; font-size: 18px; color: var(--muted); }
+.hero .foot .claim { max-width: 17ch; margin-bottom: 16px; font: 900 clamp(28px, 2.7vw, 42px) / 1.05 'Red Hat Display', sans-serif; letter-spacing: -0.02em; color: var(--ink); }
+.hero .foot .claim em { font-style: normal; color: var(--accent); }
 .hero .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 20px; }
 .hero .avail, .live .pulse { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; }
 .hero .avail { color: var(--muted); margin-bottom: 18px; }
@@ -80,7 +87,7 @@ main > section { padding: 0 var(--m); }
 .about dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
 .about dl div { display: flex; flex-direction: column; background: var(--surface); padding: 24px; border-radius: 16px; }
 .about dt { font-size: 16px; line-height: 1.35; color: #c3d0c7; margin-top: 10px; }
-.about dd { font-family: 'Red Hat Display', sans-serif; font-weight: 900; font-size: clamp(36px, 3.6vw, 56px); letter-spacing: -0.03em; line-height: 1; order: -1; }
+.about dd { font-family: 'Red Hat Display', sans-serif; font-weight: 900; font-size: clamp(36px, 3.6vw, 56px); letter-spacing: -0.03em; line-height: 1; order: -1; color: var(--accent); }
 
 /* WORK */
 .work { padding-top: var(--sec); }
