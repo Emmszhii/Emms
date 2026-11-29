@@ -235,3 +235,14 @@ export const links = [
   { label: 'LinkedIn', detail: 'emmszhii', href: 'https://www.linkedin.com/in/emmszhii/' },
   { label: 'Résumé', detail: 'PDF', href: cv },
 ];
+
+// How many projects the work list shows before "Show all".
+export const featuredCount = 5;
+
+// Client quotes. The section stays hidden while this is empty.
+// Only add real quotes, with the person's permission. Example entry:
+// { quote: 'Our leave approvals went from days to minutes.', name: 'J. Santos', role: 'HR Manager, Client A' },
+export const testimonials = [];
+
+// Real screenshots: add `screenshot: { src: importedImage, alt: '...' }` to a project
+// above (blur private data first). The preview shows it instead of the drawn table.

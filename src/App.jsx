@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { profile, about, projects, help, links } from './data/portfolio';
+import { profile, about, projects, help, links, featuredCount, testimonials } from './data/portfolio';
 import activity from './data/activity.json';
 
 // Adds .in to every [data-reveal] block as it scrolls into view; CSS does the stagger.
@@ -20,20 +20,46 @@ const useReveal = () =>
     return () => io.disconnect();
   }, []);
 
+const Nav = ({ label }) => (
+  <nav aria-label={label}>
+    <a href="#work">Work</a>
+    <a href="#help">How I help</a>
+    <a href="#contact">Contact</a>
+    <a className="btn" href={profile.cv} download="Emmanuel-Manalo-CV.pdf">
+      Download CV
+    </a>
+  </nav>
+);
+
+const Mark = () => (
+  <a className="mark" href="#top" aria-label="Emmanuel Manalo, back to top">
+    EM<i>.</i>
+  </a>
+);
+
+// Slim bar that slides in once the hero's own nav has scrolled away.
+const StickyBar = () => {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const top = document.querySelector('.hero .top');
+    if (!top || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting));
+    io.observe(top);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className={show ? 'bar on' : 'bar'} inert={!show}>
+      <Mark />
+      <Nav label="Sticky" />
+    </div>
+  );
+};
+
 const Hero = () => (
   <header className="hero" id="top">
     <div className="top">
-      <span className="mark">
-        EM<i>.</i>
-      </span>
-      <nav aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#help">How I help</a>
-        <a href="#contact">Contact</a>
-        <a className="btn" href={profile.cv} download="Emmanuel-Manalo-CV.pdf">
-          Download CV
-        </a>
-      </nav>
+      <Mark />
+      <Nav label="Main" />
     </div>
     <h1 className="display">
       <span className="line">
@@ -125,7 +151,10 @@ const Fragment = ({ ui }) => (
 
 const Work = () => {
   const [active, setActive] = useState(0);
+  const [all, setAll] = useState(false);
   const p = projects[active];
+  const shown = all ? projects : projects.slice(0, featuredCount);
+  const hidden = projects.length - featuredCount;
   return (
     <section className="work" id="work" data-reveal>
       <div className="work-head">
@@ -133,8 +162,8 @@ const Work = () => {
         <p>Systems built for real offices, schools and organisations. Each one replaced a spreadsheet, a paper form or a phone call.</p>
       </div>
       <div className="work-grid">
-        <ul className="names">
-          {projects.map((item, i) => (
+        <ul className="names" id="names">
+          {shown.map((item, i) => (
             <li key={item.id} className={i === active ? 'on' : undefined}>
               <button
                 type="button"
@@ -151,10 +180,29 @@ const Work = () => {
               </button>
             </li>
           ))}
+          {hidden > 0 && (
+            <li className="more">
+              <button
+                type="button"
+                aria-expanded={all}
+                aria-controls="names"
+                onClick={() => {
+                  if (all && active >= featuredCount) setActive(0);
+                  setAll(!all);
+                }}
+              >
+                {all ? 'Show fewer' : `Show all ${projects.length} projects`} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
+              </button>
+            </li>
+          )}
         </ul>
         <aside className="preview" id="preview" aria-live="polite">
-          <div className="shot">
-            <Fragment ui={p.ui} />
+          <div className={p.screenshot ? 'shot real' : 'shot'}>
+            {p.screenshot ? (
+              <img src={p.screenshot.src} alt={p.screenshot.alt} loading="lazy" />
+            ) : (
+              <Fragment ui={p.ui} />
+            )}
           </div>
           <div className="body">
             <h3>{p.title}</h3>
@@ -177,19 +225,39 @@ const Work = () => {
 
 const Help = () => (
   <section className="stack" id="help" data-reveal>
-    <h2 className="h2">What I can help with</h2>
-    <table className="lineup">
-      <tbody>
-        {help.map(([what, detail]) => (
-          <tr key={what}>
-            <td>{what}</td>
-            <td>{detail}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="intro">
+      <h2 className="h2">What I can help with</h2>
+      <p>If your team retypes the same data, chases approvals in chat or waits on a spreadsheet, one of these fits.</p>
+    </div>
+    <ol className="cards">
+      {help.map(([what, detail], i) => (
+        <li key={what}>
+          <span className="n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{what}</h3>
+          <p>{detail}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 );
+
+// Renders nothing until real quotes are added in data/portfolio.js.
+const Quotes = () =>
+  testimonials.length > 0 && (
+    <section className="quotes" id="quotes" data-reveal>
+      <h2 className="h2">What clients say</h2>
+      <ul>
+        {testimonials.map((t) => (
+          <li key={t.name}>
+            <blockquote>“{t.quote}”</blockquote>
+            <p>
+              <b>{t.name}</b> · {t.role}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 
 const fmtDate = (d, withDay) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -230,23 +298,6 @@ const Activity = () => {
   );
 };
 
-const Contact = () => (
-  <section className="contact" id="contact" data-reveal>
-    <h2 className="h2">Let's work together</h2>
-    <a className="big" href={`mailto:${profile.email}`}>
-      {profile.email}
-    </a>
-    <p>Tell me what the app needs to do. I reply within one to two days.</p>
-    <div className="links">
-      {links.map((l) => (
-        <a key={l.label} href={l.href} target="_blank" rel="noreferrer">
-          {l.label} <span>{l.detail} →</span>
-        </a>
-      ))}
-    </div>
-  </section>
-);
-
 // Current time in San Pablo City, refreshed every 30s.
 const manilaTime = () =>
   new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' });
@@ -262,16 +313,23 @@ const useManilaTime = () => {
 const Footer = () => {
   const time = useManilaTime();
   return (
-    <footer>
-      <div className="panel">
+    <footer id="contact">
+      <div className="panel" data-reveal>
         <div className="pitch">
           <span className="avail">Open to new projects</span>
-          <p className="h2">Got a spreadsheet that should be an app?</p>
+          <h2 className="h2">Got a spreadsheet that should be an app?</h2>
+          <p>Tell me what the app needs to do. I reply within one to two days.</p>
           <a className="btn dark" href={`mailto:${profile.email}`}>
             Start a project →
           </a>
         </div>
         <dl>
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </dd>
+          </div>
           <div>
             <dt>Local time</dt>
             <dd>{time} in {profile.location[0]}</dd>
@@ -285,7 +343,12 @@ const Footer = () => {
       <div className="legal">
         <span className="mark">EM.</span>
         <span>© {new Date().getFullYear()} Emmanuel Manalo · {profile.location.join(', ')}</span>
-        <a href="#top">Back to top ↑</a>
+        <nav aria-label="Elsewhere">
+          {links.map((l) => (
+            <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+          ))}
+          <a href="#top">Top ↑</a>
+        </nav>
       </div>
     </footer>
   );
@@ -295,13 +358,14 @@ const App = () => {
   useReveal();
   return (
     <>
+      <StickyBar />
       <Hero />
       <main>
         <About />
         <Work />
         <Help />
+        <Quotes />
         <Activity />
-        <Contact />
       </main>
       <Footer />
     </>
