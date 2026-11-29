@@ -21,7 +21,7 @@ const useReveal = () =>
   }, []);
 
 const Hero = () => (
-  <header className="hero">
+  <header className="hero" id="top">
     <div className="top">
       <span className="mark">
         EM<i>.</i>
@@ -247,45 +247,49 @@ const Contact = () => (
   </section>
 );
 
-const Footer = () => (
-  <footer>
-    <div className="cols">
-      <ul>
-        <li>Based in</li>
-        {profile.location.map((l) => (
-          <li key={l}>{l}</li>
-        ))}
-      </ul>
-      <ul>
-        <li>Pages</li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#help">How I help</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <ul>
-        <li>Social</li>
-        {links.slice(0, 2).map((l) => (
-          <li key={l.label}>
-            <a href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
-          </li>
-        ))}
-      </ul>
-      <ul>
-        <li>Status</li>
-        <li>Open to projects</li>
-        <li>Replies in 1–2 days</li>
-      </ul>
-    </div>
-    <svg viewBox="0 0 1000 118" role="img" aria-label="Emmanuel Manalo">
-      <text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">
-        EMMANUEL MANALO
-      </text>
-    </svg>
-    <div className="legal">
-      <span>© {new Date().getFullYear()} Emmanuel Manalo</span>
-    </div>
-  </footer>
-);
+// Current time in San Pablo City, refreshed every 30s.
+const manilaTime = () =>
+  new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' });
+const useManilaTime = () => {
+  const [t, setT] = useState(manilaTime);
+  useEffect(() => {
+    const id = setInterval(() => setT(manilaTime()), 30000);
+    return () => clearInterval(id);
+  }, []);
+  return t;
+};
+
+const Footer = () => {
+  const time = useManilaTime();
+  return (
+    <footer>
+      <div className="panel">
+        <div className="pitch">
+          <span className="avail">Open to new projects</span>
+          <p className="h2">Got a spreadsheet that should be an app?</p>
+          <a className="btn dark" href={`mailto:${profile.email}`}>
+            Start a project →
+          </a>
+        </div>
+        <dl>
+          <div>
+            <dt>Local time</dt>
+            <dd>{time} in {profile.location[0]}</dd>
+          </div>
+          <div>
+            <dt>Replies</dt>
+            <dd>Within one to two days</dd>
+          </div>
+        </dl>
+      </div>
+      <div className="legal">
+        <span className="mark">EM.</span>
+        <span>© {new Date().getFullYear()} Emmanuel Manalo · {profile.location.join(', ')}</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  );
+};
 
 const App = () => {
   useReveal();

@@ -3,7 +3,7 @@
 // Copy is plain language: the problem and what changed for the people using it, no tool names.
 // Preview tables are drawn with sample data, never real records.
 import cv from '../assets/EmmsCV.pdf';
-import photo from '../assets/emms-photo.jpg';
+import photo from '../assets/emms-photo.png';
 
 export const profile = {
   first: 'Emmanuel',
