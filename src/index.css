@@ -168,7 +168,7 @@ main > section { padding: 0 var(--m); }
 .quotes .h2 { margin-bottom: 40px; }
 .quotes ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
 .quotes li { background: var(--surface); border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 24px; }
-.quotes blockquote { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; }
+.quotes blockquote { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; max-width: 42ch; }
 .quotes li p { color: var(--muted); font-size: 15px; margin-top: auto; }
 .quotes li b { color: var(--ink); font-weight: 500; }
 

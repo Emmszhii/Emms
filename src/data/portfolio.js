@@ -250,7 +250,14 @@ export const featuredCount = 5;
 // Client quotes. The section stays hidden while this is empty.
 // Only add real quotes, with the person's permission. Example entry:
 // { quote: 'Our leave approvals went from days to minutes.', name: 'J. Santos', role: 'HR Manager, Client A' },
-export const testimonials = [];
+export const testimonials = [
+  // Real client email (30 Oct 2026), lightly trimmed. Name and organization left out on purpose.
+  {
+    quote: 'We are largely done from what I can tell. You have all been amazing to work with. Looking forward to completing the phase, and then dreaming a bit about a phase two.',
+    name: 'Executive Director',
+    role: 'Nonprofit organization, Canada · team project',
+  },
+];
 
 // Real screenshots: add `screenshot: { src: importedImage, alt: '...' }` to a project
 // above (blur private data first). The preview shows it instead of the drawn table.

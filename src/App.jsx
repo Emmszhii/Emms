@@ -305,6 +305,7 @@ const HowIWork = () => (
 const Quotes = () =>
   testimonials.length > 0 && (
     <section className="quotes" id="quotes" data-reveal>
+      <Eyebrow n="05">Clients</Eyebrow>
       <h2 className="h2">What clients say</h2>
       <ul>
         {testimonials.map((t) => (
@@ -340,7 +341,7 @@ const Activity = () => {
     <section className="live" id="activity" data-reveal>
       <div className="cols">
         <div>
-          <Eyebrow n="05">Live</Eyebrow>
+          <Eyebrow n="06">Live</Eyebrow>
           <h2 className="h2">Shipping right now</h2>
           <p>Systems I am working on for clients now, with the number of updates I have delivered to each. The work itself stays private.</p>
           {fresh && <span className="pulse">Last count: {fmtDate(activity.builtAt, true)}</span>}
