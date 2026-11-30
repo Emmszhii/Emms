@@ -112,7 +112,9 @@ main > section { padding: 0 var(--m); }
 .names li.on b { color: var(--accent); }
 .preview { position: sticky; top: 10vh; background: var(--surface); border-radius: 20px; overflow: hidden; }
 .preview .shot { aspect-ratio: 4 / 3; background: var(--deep); display: grid; place-items: center; padding: 24px; }
-.preview .shot.real { padding: 0; }
+.preview .shot.real { padding: 0; position: relative; }
+.preview .shot .tag { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgb(10 13 11 / 0.82); color: var(--ink); font-size: 12px; }
+.preview .body .stackline { margin-bottom: 10px; font-size: 14px; font-weight: 500; color: var(--accent); }
 .preview .shot.real img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .preview .body { padding: 24px; }
 .preview h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
@@ -142,6 +144,24 @@ main > section { padding: 0 var(--m); }
 .cards .n { font-family: 'Red Hat Display', sans-serif; font-weight: 900; font-size: 15px; color: var(--accent); }
 .cards h3 { font-size: clamp(20px, 1.7vw, 24px); font-weight: 500; line-height: 1.2; margin-top: auto; }
 .cards p { font-size: 16px; color: var(--muted); }
+
+/* HOW I WORK: same layout as services, steps reuse .cards */
+.how { padding-top: var(--sec); display: grid; grid-template-columns: 4fr 8fr; gap: 4vw; align-items: start; }
+.how .intro { position: sticky; top: 96px; grid-row: span 2; }
+.how .h2 { max-width: 10ch; }
+.how .intro p { margin-top: 24px; max-width: 32ch; color: var(--muted); }
+.how .typical { grid-column: 2; margin-top: 12px; background: var(--surface); border-radius: 18px; padding: 28px; }
+.how .typical h3 { font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+.how .typical dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--surface2); font-size: 16px; }
+.how .typical dt { color: var(--muted); }
+.how .typical dd { font-weight: 500; white-space: nowrap; }
+.how .price { margin-top: 12px; font-weight: 500; color: var(--accent); }
+
+/* "Built with" row in About */
+.tools { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.tools span { font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.tools ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.tools li { padding: 6px 12px; border-radius: 999px; background: var(--surface); font-size: 14px; }
 
 /* QUOTES (hidden until data/portfolio.js has testimonials) */
 .quotes { padding-top: var(--sec); }
@@ -174,6 +194,7 @@ footer .pitch .h2 { max-width: 13ch; }
 footer .pitch p { margin: 20px 0 32px; max-width: 36ch; opacity: 0.8; }
 footer dd a { text-decoration: none; border-bottom: 1px solid currentColor; overflow-wrap: anywhere; }
 footer dd a:hover { border-bottom-width: 2px; }
+footer .chat { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 footer .btn.dark { background: var(--accent-ink); color: var(--accent); }
 footer dl div { border-top: 1px solid rgb(4 17 10 / 0.2); padding: 16px 0; display: grid; grid-template-columns: 110px 1fr; gap: 16px; font-size: 16px; }
 footer dl div:last-child { padding-bottom: 0; }
@@ -188,8 +209,10 @@ footer .legal a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { footer .avail::before { animation: none; } }
 
 @media (max-width: 1000px) {
-  .live .cols, .work-grid, .about, .stack { grid-template-columns: 1fr; }
-  .preview, .stack .intro { position: static; }
+  .live .cols, .work-grid, .about, .stack, .how { grid-template-columns: 1fr; }
+  .preview, .stack .intro, .how .intro { position: static; }
+  .how { grid-template-columns: 1fr; }
+  .how .typical { grid-column: auto; }
   .hero { min-height: 0; padding-bottom: 32px; }
   .hero .copy { padding-top: 40px; }
   .hero .photo { align-self: center; height: auto; aspect-ratio: 3 / 4; margin-top: 40px; }

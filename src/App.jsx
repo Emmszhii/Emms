@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { profile, about, projects, help, links, featuredCount, testimonials } from './data/portfolio';
+import { profile, about, projects, help, links, featuredCount, testimonials, tools, process, chat } from './data/portfolio';
 import activity from './data/activity.json';
 
 // Adds .in to every [data-reveal] block as it scrolls into view; CSS does the stagger.
@@ -122,6 +122,14 @@ const About = () => (
           </div>
         ))}
       </dl>
+      <div className="tools">
+        <span>Built with</span>
+        <ul>
+          {tools.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 );
@@ -215,13 +223,17 @@ const Work = () => {
         <aside className="preview" id="preview" aria-live="polite">
           <div className={p.screenshot ? 'shot real' : 'shot'}>
             {p.screenshot ? (
-              <img src={p.screenshot.src} alt={p.screenshot.alt} loading="lazy" />
+              <>
+                <img src={p.screenshot.src} alt={p.screenshot.alt} loading="lazy" />
+                <span className="tag">Real screen · training data</span>
+              </>
             ) : (
               <Fragment ui={p.ui} />
             )}
           </div>
           <div className="body">
             <h3>{p.title}</h3>
+            {p.stack && <p className="stackline">{p.stack}</p>}
             <p>
               <b>Problem:</b> {p.problem}
               <br />
@@ -255,6 +267,37 @@ const Help = () => (
         </li>
       ))}
     </ol>
+  </section>
+);
+
+const HowIWork = () => (
+  <section className="how" id="how" data-reveal>
+    <div className="intro">
+      <Eyebrow n="04">Process</Eyebrow>
+      <h2 className="h2">How working with me goes</h2>
+      <p>I take on a limited number of projects at a time, so each one gets my full attention.</p>
+    </div>
+    <ol className="cards steps">
+      {process.steps.map(([title, text], i) => (
+        <li key={title}>
+          <span className="n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <div className="typical">
+      <h3>Typical timelines</h3>
+      <dl>
+        {process.examples.map(([what, time]) => (
+          <div key={what}>
+            <dt>{what}</dt>
+            <dd>{time}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="price">{process.price}</p>
+    </div>
   </section>
 );
 
@@ -297,7 +340,7 @@ const Activity = () => {
     <section className="live" id="activity" data-reveal>
       <div className="cols">
         <div>
-          <Eyebrow n="04">Live</Eyebrow>
+          <Eyebrow n="05">Live</Eyebrow>
           <h2 className="h2">Shipping right now</h2>
           <p>Systems I am working on for clients now, with the number of updates I have delivered to each. The work itself stays private.</p>
           {fresh && <span className="pulse">Last count: {fmtDate(activity.builtAt, true)}</span>}
@@ -379,6 +422,14 @@ const Footer = () => {
             <dt>Replies</dt>
             <dd>Within one to two days</dd>
           </div>
+          <div>
+            <dt>Chat</dt>
+            <dd className="chat">
+              {chat.map((c) => (
+                <a key={c.label} href={c.href} target="_blank" rel="noreferrer">{c.label}</a>
+              ))}
+            </dd>
+          </div>
         </dl>
       </div>
       <div className="legal">
@@ -405,6 +456,7 @@ const App = () => {
         <About />
         <Work />
         <Help />
+        <HowIWork />
         <Quotes />
         <Activity />
       </main>

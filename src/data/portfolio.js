@@ -4,6 +4,7 @@
 // Preview tables are drawn with sample data, never real records.
 import cv from '../assets/EmmsCV.pdf';
 import photo from '../assets/emms-photo.webp';
+import drsShot from '../assets/drs-replenishment.webp';
 
 export const profile = {
   first: 'Emmanuel',
@@ -37,6 +38,7 @@ export const projects = [
     title: 'HR & Payroll Platform',
     sector: 'HR',
     year: 2026,
+    stack: 'Laravel · Inertia · React · TypeScript · PostgreSQL',
     summary: 'Leave, approvals and payroll in one place, for several companies.',
     problem: 'HR ran on spreadsheets and chat. Leave, approvals and payroll were typed in twice.',
     built: 'One HR system, shared by several companies, where a single approval flows from the leave request all the way to payroll.',
@@ -58,6 +60,7 @@ export const projects = [
     title: 'School System',
     sector: 'Education',
     year: 2026,
+    stack: 'Laravel · React',
     summary: 'Records, classes and grades for a private academy.',
     problem: 'The school had screens that looked finished but nothing behind them, so no record was ever saved.',
     built: 'The working system behind it, where registrars, teachers and parents each see only what they need.',
@@ -79,6 +82,7 @@ export const projects = [
     title: 'Ticketing Desk',
     sector: 'Support',
     year: 2026,
+    stack: 'Laravel · React',
     summary: 'Every client issue tracked until it is fixed.',
     problem: 'Issues came in by call, email and walk-in, and some were never followed up.',
     built: 'One place for every issue, with response deadlines, automatic escalation and email updates to the client.',
@@ -100,6 +104,7 @@ export const projects = [
     title: 'Training Hub',
     sector: 'Training',
     year: 2026,
+    stack: 'Laravel · React',
     summary: 'Training batches, trainers and trainees in one place.',
     problem: 'Batches, trainers and trainee records were kept in separate sheets.',
     built: 'One system for every batch, where trainers see only their own trainees and progress.',
@@ -121,10 +126,13 @@ export const projects = [
     title: 'DisasterResource+',
     sector: 'Government',
     year: 2026,
+    stack: 'Laravel · Inertia · React · TypeScript · PostgreSQL',
     summary: 'Supply readiness for a city disaster office.',
     problem: 'The city disaster office could not see at a glance what supplies it had or what to buy next.',
     built: 'A system for CDRRMO San Pablo City that shows stock as it changes, plans each quarter’s restocking within budget and replaces the paper request forms.',
     link: { label: 'See the project', href: 'https://github.com/Emmszhii/laravel-drs' },
+    // real screen from the project repo (backend/docs/role-access), training data only
+    screenshot: { src: drsShot, alt: 'DisasterResource+ replenishment screen: a quarterly budget of ₱200,000 turned into what to buy, item by item (training data)' },
     ui: {
       title: 'Supply readiness · warehouse',
       count: '6 low',
@@ -246,3 +254,28 @@ export const testimonials = [];
 
 // Real screenshots: add `screenshot: { src: importedImage, alt: '...' }` to a project
 // above (blur private data first). The preview shows it instead of the drawn table.
+
+// Tools used across the projects above (from their composer.json, package.json and CI).
+export const tools = ['Laravel', 'PHP', 'React', 'TypeScript', 'Inertia.js', 'Tailwind CSS', 'PostgreSQL', 'Docker', 'GitHub Actions'];
+
+// "How I work": steps and typical timelines. Confirm the price and timelines are yours before going live.
+export const process = {
+  steps: [
+    ['Free call', '30 minutes on where the spreadsheet, paper form or group chat slows your team down.'],
+    ['Plan and quote', 'Within two days: what gets built first, the price and the timeline, in writing.'],
+    ['Weekly releases', 'You use working screens every week on a test copy, not a demo at the end.'],
+    ['Launch and support', 'I train your staff, move your old data over and keep fixing what comes up.'],
+  ],
+  examples: [
+    ['Online booking for a rental business', '2–3 weeks'],
+    ['Requests and inventory for an office', '4–6 weeks'],
+    ['HR, leave and payroll for several companies', 'Built in phases'],
+  ],
+  price: 'Most first systems start at ₱30,000.',
+};
+
+// Chat links for clients who prefer messaging over email (number from the CV).
+export const chat = [
+  { label: 'Viber', href: 'viber://chat?number=%2B639761552798' },
+  { label: 'WhatsApp', href: 'https://wa.me/639761552798' },
+];
