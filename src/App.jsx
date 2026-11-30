@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { profile, about, projects, help, links, featuredCount, testimonials, tools, process, chat } from './data/portfolio';
 import activity from './data/activity.json';
 
@@ -303,14 +303,40 @@ const HowIWork = () => (
 );
 
 // Renders nothing until real quotes are added in data/portfolio.js.
-const Quotes = () =>
-  testimonials.length > 0 && (
+// Quote slider: native scroll-snap (swipe/trackpad), arrows only when there are 2+ quotes, no auto-rotate.
+const Quotes = () => {
+  const track = useRef(null);
+  const [at, setAt] = useState(0);
+  const n = testimonials.length;
+  if (!n) return null;
+  const go = (step) => {
+    const el = track.current;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: step * el.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+  };
+  const onScroll = () => setAt(Math.round(track.current.scrollLeft / track.current.clientWidth));
+  return (
     <section className="quotes" id="quotes" aria-labelledby="quotes-h" data-reveal>
-      <Eyebrow n="03">Clients</Eyebrow>
+      <div className="qhead">
+        <Eyebrow n="03">Clients</Eyebrow>
+        {n > 1 && (
+          <div className="qnav">
+            <span aria-live="polite">
+              {at + 1} / {n}
+            </span>
+            <button type="button" onClick={() => go(-1)} disabled={at === 0} aria-label="Previous quote">
+              ←
+            </button>
+            <button type="button" onClick={() => go(1)} disabled={at === n - 1} aria-label="Next quote">
+              →
+            </button>
+          </div>
+        )}
+      </div>
       <h2 id="quotes-h" className="sr">What clients say</h2>
-      <ul>
-        {testimonials.map((t) => (
-          <li key={t.name}>
+      <ul className="track" ref={track} onScroll={onScroll} tabIndex={n > 1 ? 0 : undefined} aria-label="Client quotes">
+        {testimonials.map((t, i) => (
+          <li key={t.quote} aria-label={`Quote ${i + 1} of ${n}`}>
             <blockquote>“{t.quote}”</blockquote>
             <p>
               <b>{t.name}</b> · {t.role}
@@ -320,6 +346,7 @@ const Quotes = () =>
       </ul>
     </section>
   );
+};
 
 const fmtDate = (d, withDay) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', {

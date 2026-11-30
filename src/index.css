@@ -172,7 +172,17 @@ main > section { padding: 0 var(--m); }
 
 /* QUOTES: slim band under the projects (hidden until data/portfolio.js has testimonials) */
 .quotes { padding-top: clamp(56px, 7vw, 96px); }
-.quotes ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.quotes .qhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.quotes .qhead .eyebrow { margin-bottom: 0; }
+.quotes .qnav { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.quotes .qnav span { margin-right: 6px; }
+.quotes .qnav button { all: unset; box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface2); color: var(--ink); cursor: pointer; font-size: 18px; }
+.quotes .qnav button:hover:not(:disabled) { background: #1f2b24; }
+.quotes .qnav button:disabled { opacity: 0.35; cursor: default; }
+.quotes .qnav button:focus-visible, .quotes .track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.quotes .track { list-style: none; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.quotes .track::-webkit-scrollbar { display: none; }
+.quotes .track li { flex: 0 0 100%; scroll-snap-align: start; }
 .quotes li { background: var(--surface); border-radius: 18px; border-left: 3px solid var(--accent); padding: clamp(24px, 3.5vw, 44px); display: flex; flex-direction: column; gap: 20px; }
 .quotes blockquote { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; max-width: 42ch; }
 .quotes li p { color: var(--muted); font-size: 15px; margin-top: auto; }
