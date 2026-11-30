@@ -283,7 +283,10 @@ const fmtDate = (d, withDay) =>
     year: 'numeric',
     timeZone: 'UTC',
   });
-const isRecent = (d) => Date.parse(activity.builtAt) - Date.parse(d) < 7 * 864e5;
+// The daily refresh can stop (missing secrets, failed job). Once the data is a week old,
+// hide the count date and stop saying "this week", so the page never shows stale freshness.
+const fresh = Date.now() - Date.parse(activity.builtAt) < 7 * 864e5;
+const isRecent = (d) => fresh && Date.parse(activity.builtAt) - Date.parse(d) < 7 * 864e5;
 
 const Activity = () => {
   const rows = activity.projects
@@ -297,7 +300,7 @@ const Activity = () => {
           <Eyebrow n="04">Live</Eyebrow>
           <h2 className="h2">Shipping right now</h2>
           <p>Systems I am working on for clients now, with the number of updates I have delivered to each. The work itself stays private.</p>
-          <span className="pulse">Last count: {fmtDate(activity.builtAt, true)}</span>
+          {fresh && <span className="pulse">Last count: {fmtDate(activity.builtAt, true)}</span>}
         </div>
         <ul className="repos">
           {rows.map(({ id, commits, lastPush, project }) => (
