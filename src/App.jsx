@@ -24,6 +24,7 @@ const Nav = ({ label }) => (
   <nav aria-label={label}>
     <a href="#work">Work</a>
     <a href="#help">How I help</a>
+    <a href="#how">Process</a>
     <a href="#contact">Contact</a>
     <a className="btn" href={profile.cv} download="Emmanuel-Manalo-CV.pdf">
       Download CV
@@ -254,11 +255,11 @@ const Work = () => {
 const Help = () => (
   <section className="stack" id="help" data-reveal>
     <div className="intro">
-      <Eyebrow n="03">Services</Eyebrow>
+      <Eyebrow n="04">Services</Eyebrow>
       <h2 className="h2">What I can help with</h2>
       <p>If your team retypes the same data, chases approvals in chat or waits on a spreadsheet, one of these fits.</p>
     </div>
-    <ol className="cards">
+    <ol className="svc">
       {help.map(([what, detail], i) => (
         <li key={what}>
           <span className="n">{String(i + 1).padStart(2, '0')}</span>
@@ -273,7 +274,7 @@ const Help = () => (
 const HowIWork = () => (
   <section className="how" id="how" data-reveal>
     <div className="intro">
-      <Eyebrow n="04">Process</Eyebrow>
+      <Eyebrow n="05">Process</Eyebrow>
       <h2 className="h2">How working with me goes</h2>
       <p>I take on a limited number of projects at a time, so each one gets my full attention.</p>
     </div>
@@ -304,9 +305,9 @@ const HowIWork = () => (
 // Renders nothing until real quotes are added in data/portfolio.js.
 const Quotes = () =>
   testimonials.length > 0 && (
-    <section className="quotes" id="quotes" data-reveal>
-      <Eyebrow n="05">Clients</Eyebrow>
-      <h2 className="h2">What clients say</h2>
+    <section className="quotes" id="quotes" aria-labelledby="quotes-h" data-reveal>
+      <Eyebrow n="03">Clients</Eyebrow>
+      <h2 id="quotes-h" className="sr">What clients say</h2>
       <ul>
         {testimonials.map((t) => (
           <li key={t.name}>
@@ -427,7 +428,9 @@ const Footer = () => {
             <dt>Chat</dt>
             <dd className="chat">
               {chat.map((c) => (
-                <a key={c.label} href={c.href} target="_blank" rel="noreferrer">{c.label}</a>
+                <a key={c.label} href={c.href} {...(c.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}>
+                  {c.label}
+                </a>
               ))}
             </dd>
           </div>
@@ -456,9 +459,9 @@ const App = () => {
       <main>
         <About />
         <Work />
+        <Quotes />
         <Help />
         <HowIWork />
-        <Quotes />
         <Activity />
       </main>
       <Footer />

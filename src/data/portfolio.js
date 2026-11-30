@@ -283,6 +283,6 @@ export const process = {
 
 // Chat links for clients who prefer messaging over email (number from the CV).
 export const chat = [
-  { label: 'Viber', href: 'viber://chat?number=%2B639761552798' },
   { label: 'WhatsApp', href: 'https://wa.me/639761552798' },
+  { label: 'Viber', href: 'viber://chat?number=%2B639761552798' },
 ];
